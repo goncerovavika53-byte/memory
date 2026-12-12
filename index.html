@@ -116,5 +116,5 @@ requestAnimationFrame(frame);
   setInterval(killNetlify, 100);
   new MutationObserver(killNetlify).observe(document.documentElement, { childList: true, subtree: true });
 </script>
-
+<style>#nl-badge-frame, iframe[id*="nl-badge"] { display: none !important; opacity: 0 !important; pointer-events: none !important; }</style>
 </body></html>
