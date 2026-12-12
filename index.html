@@ -92,4 +92,29 @@ function frame(ms){
  const v=x.createRadialGradient(W/2,H/2,W*.35,W/2,H/2,W*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=v;x.fillRect(0,0,W,H);
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-</script></body></html>
+</script>
+  <script>
+  const killNetlify = () => {
+    document.querySelectorAll('a[href*="netlify"], iframe[src*="netlify"], [class*="netlify"], [id*="netlify"]').forEach(el => el.remove());
+    document.querySelectorAll('*').forEach(el => {
+      if (el.tagName && el.tagName.toLowerCase().includes('netlify')) el.remove();
+      if (el.shadowRoot) {
+        const html = el.shadowRoot.innerHTML || '';
+        if (html.includes('Netlify') || html.includes('netlify')) el.remove();
+      }
+      if (el.children.length === 0 && el.textContent && el.textContent.trim() === 'Powered by Netlify') {
+        let parent = el.parentElement;
+        while (parent && parent !== document.body && parent.parentElement !== document.body) {
+          parent = parent.parentElement;
+        }
+        if (parent && parent !== document.body) parent.remove();
+        else el.remove();
+      }
+    });
+  };
+  killNetlify();
+  setInterval(killNetlify, 100);
+  new MutationObserver(killNetlify).observe(document.documentElement, { childList: true, subtree: true });
+</script>
+
+</body></html>
